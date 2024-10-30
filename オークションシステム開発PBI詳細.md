@@ -56,6 +56,19 @@
     created_at TIMESTAMP NOT NULL
   );
   ```
+
+- ユーザーテーブル
+ ```sql
+ CREATE TABLE users (
+	id bigserial NOT NULL,
+	email varchar(100) NOT NULL,
+	"password" varchar(100) NOT NULL,
+	username varchar(100) NOT NULL,
+	created_at timestamptz NOT NULL,
+	CONSTRAINT uni_users_email UNIQUE (email),
+	CONSTRAINT users_pkey PRIMARY KEY (id)
+ );
+ ```
 - マイグレーションファイル作成
 
 ### 5. 商品登録機能(バックエンド)
